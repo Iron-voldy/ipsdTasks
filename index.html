@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nirmana task allocation dashboard" />
+  <title>Nirmana Taskflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <div class="login-art">
+      <div class="brand light"><span class="brand-mark">N</span><span>Nirmana</span></div>
+      <div class="login-copy">
+        <span class="eyebrow">WORK, BEAUTIFULLY ORGANIZED</span>
+        <h1>Turn plans into<br><em>progress.</em></h1>
+        <p>A focused workspace for assigning tasks, balancing workloads, and keeping your team moving.</p>
+      </div>
+      <div class="floating-card">
+        <div class="mini-avatars"><span>TN</span><span>SG</span><span>HD</span></div>
+        <div><b>Your team is ready</b><small>3 candidates available</small></div>
+      </div>
+      <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    </div>
+    <div class="login-panel">
+      <form id="loginForm" class="login-form">
+        <div class="mobile-brand brand"><span class="brand-mark">N</span><span>Nirmana</span></div>
+        <span class="eyebrow dark">WELCOME BACK</span>
+        <h2>Sign in to your workspace</h2>
+        <p>Enter your details to access the task dashboard.</p>
+        <label>Email or admin username<input id="username" autocomplete="username" placeholder="name@gmail.com" required /></label>
+        <label>Password
+          <span class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required /><button type="button" id="togglePassword" aria-label="Show password">Show</button></span>
+        </label>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <button class="primary-btn login-btn" type="submit">Sign in <span>→</span></button>
+        <small class="secure-note">🔒 Secure workspace access</small>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">N</span><span>Nirmana</span></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="tasks"><span>✓</span> Tasks <b id="taskNavCount">0</b></button>
+        <button class="nav-item" data-view="team"><span>♙</span> Candidates</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span>?</span><b>Need help?</b><small>Everything is saved automatically.</small></div>
+        <button id="logoutBtn" class="nav-item"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <button id="menuBtn" class="menu-btn">☰</button>
+        <div><span id="todayLabel" class="date-label"></span><h1 id="pageTitle">Good morning, Nirmana</h1></div>
+        <div class="header-actions"><button id="notificationBtn" class="notification-btn admin-only" title="Completion notifications">🔔<b id="notificationCount">0</b></button><button id="headerAddBtn" class="primary-btn admin-only">＋ Assign task</button><div id="userAvatar" class="user-avatar">NS</div></div>
+      </header>
+
+      <section id="dashboardView" class="view active-view">
+        <div class="welcome-banner"><div><span>TEAM WORKSPACE</span><h2>Here’s what’s happening today.</h2><p>Stay aligned, move faster, and keep every task on track.</p></div><div class="banner-art"><i></i><i></i><i></i></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-icon purple">✓</div><div><span>Total tasks</span><strong id="totalStat">0</strong><small id="totalChange">Ready to get started</small></div></article>
+          <article class="stat-card"><div class="stat-icon amber">◷</div><div><span>In progress</span><strong id="progressStat">0</strong><small>Actively being worked on</small></div></article>
+          <article class="stat-card"><div class="stat-icon green">↗</div><div><span>Completed</span><strong id="completedStat">0</strong><small id="completionRate">0% completion rate</small></div></article>
+          <article class="stat-card"><div class="stat-icon coral">♙</div><div><span>Team members</span><strong>3</strong><small>All candidates available</small></div></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="panel chart-panel"><div class="panel-head"><div><h3>Task overview</h3><p>Distribution by current status</p></div><span class="period">All time</span></div><div class="donut-area"><div id="donutChart" class="donut"><div><strong id="donutTotal">0</strong><span>Tasks</span></div></div><div id="chartLegend" class="chart-legend"></div></div></article>
+          <article class="panel workload-panel"><div class="panel-head"><div><h3>Team workload</h3><p>Tasks assigned per candidate</p></div></div><div id="workloadChart" class="workload-chart"></div></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-head"><div><h3>Recent tasks</h3><p>Your latest team activity</p></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="recentTasks"></div></article>
+        <article id="notificationsPanel" class="panel recent-panel admin-only"><div class="panel-head"><div><h3>Completion notifications</h3><p>Updates submitted by candidates</p></div><button id="clearNotifications" class="text-btn">Mark all read</button></div><div id="notificationList"></div></article>
+      </section>
+
+      <section id="tasksView" class="view"><div class="section-title"><div><h2>All tasks</h2><p>Manage and track work across your team.</p></div><button class="primary-btn add-task-btn admin-only">＋ New task</button></div><div class="toolbar"><input id="taskSearch" placeholder="⌕  Search tasks or candidates..."/><select id="statusFilter"><option value="all">All statuses</option><option>To do</option><option>In progress</option><option>Completed</option></select><select id="memberFilter" class="admin-only"><option value="all">All members</option><option value="thanushka">Thanushka</option><option value="sathsara">Sathsara</option><option value="hiruna">Hiruna</option></select></div><div id="taskList" class="task-list"></div></section>
+
+      <section id="teamView" class="view"><div class="section-title"><div><h2>Your candidates</h2><p>Select a candidate to quickly assign them a new task.</p></div></div><div id="candidateGrid" class="candidate-grid"></div></section>
+    </main>
+  </div>
+
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><div class="modal-head"><div><span class="eyebrow dark">NEW ASSIGNMENT</span><h2 id="modalTitle">Assign a task</h2></div><button id="closeModal" class="close-btn">×</button></div>
+      <form id="taskForm">
+        <label>Task title<input id="taskTitle" placeholder="e.g. Prepare campaign report" maxlength="80" required /></label>
+        <label>Description<textarea id="taskDescription" placeholder="Add details or expectations..." rows="3"></textarea></label>
+        <div class="form-row"><label>Start date<input id="taskDate" type="date" min="2026-07-31" value="2026-07-31" required /></label><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label></div>
+        <fieldset><legend>Choose a candidate</legend><div id="modalCandidates" class="candidate-picker"></div></fieldset>
+        <div class="modal-actions"><button type="button" id="cancelModal" class="secondary-btn">Cancel</button><button type="submit" class="primary-btn">Assign task →</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast">Task assigned successfully</div>
+  <script src="app.js"></script>
+</body>
+</html>
